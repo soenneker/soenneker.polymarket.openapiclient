@@ -56,6 +56,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("transaction_hash") is null) { _explicitNullValueTransactionHash = default!; _explicitNullProperties?.Remove("transaction_hash"); }
             else if (parseNode.GetChildNode("transaction_hash") is { } nullNodeTransactionHash && nullNodeTransactionHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransactionHash = null;
+            if (parseNode.GetChildNode("uma") is null) { _explicitNullValueUma = default!; _explicitNullProperties?.Remove("uma"); }
+            else if (parseNode.GetChildNode("uma") is { } nullNodeUma && nullNodeUma.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Uma = null;
             if (parseNode.GetChildNode("was_arbitrated") is null) { _explicitNullValueWasArbitrated = default!; _explicitNullProperties?.Remove("was_arbitrated"); }
             else if (parseNode.GetChildNode("was_arbitrated") is { } nullNodeWasArbitrated && nullNodeWasArbitrated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WasArbitrated = null;
             if (parseNode.GetChildNode("was_disputed") is null) { _explicitNullValueWasDisputed = default!; _explicitNullProperties?.Remove("was_disputed"); }
@@ -150,7 +152,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string ProposedPrice { get => _explicitNullValueProposedPrice; set { _explicitNullValueProposedPrice = value; AdditionalData?.Remove("proposed_price"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proposed_price"); else _explicitNullProperties?.Remove("proposed_price"); } }
         private string _explicitNullValueProposedPrice = default!;
 #endif
-        /// <summary>UMA question id serving the row; absent on condition-keyed rows.</summary>
+        /// <summary>UMA question id serving the row. On a native V2 market resolvedthrough UMA it is keccak256 of the request rules: shown for linking toUMA, not accepted by the `question_id` filter (query those markets bycondition or event). Absent on other condition-keyed rows.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? QuestionId { get => _explicitNullValueQuestionId; set { _explicitNullValueQuestionId = value; AdditionalData?.Remove("question_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("question_id"); else _explicitNullProperties?.Remove("question_id"); } }
@@ -233,6 +235,16 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string TransactionHash { get => _explicitNullValueTransactionHash; set { _explicitNullValueTransactionHash = value; AdditionalData?.Remove("transaction_hash"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transaction_hash"); else _explicitNullProperties?.Remove("transaction_hash"); } }
         private string _explicitNullValueTransactionHash = default!;
 #endif
+        /// <summary>UMA Optimistic Oracle state behind a native V2 market resolved throughUMA; absent on every other row. `status` stays the market&apos;s ownresolution state, which only moves once UMA settles.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma? Uma { get => _explicitNullValueUma; set { _explicitNullValueUma = value; AdditionalData?.Remove("uma"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uma"); else _explicitNullProperties?.Remove("uma"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma? _explicitNullValueUma = default!;
+#nullable restore
+#else
+        public global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma Uma { get => _explicitNullValueUma; set { _explicitNullValueUma = value; AdditionalData?.Remove("uma"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uma"); else _explicitNullProperties?.Remove("uma"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma _explicitNullValueUma = default!;
+#endif
         /// <summary>Whether arbitration was triggered on the request.</summary>
         public bool? WasArbitrated { get => _explicitNullValueWasArbitrated; set { _explicitNullValueWasArbitrated = value; AdditionalData?.Remove("was_arbitrated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("was_arbitrated"); else _explicitNullProperties?.Remove("was_arbitrated"); } }
         private bool? _explicitNullValueWasArbitrated = default!;
@@ -262,7 +274,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "condition_id", n => { ConditionId = n.GetStringValue(); } },
                 { "expected_settlement_time", n => { ExpectedSettlementTime = n.GetStringValue(); } },
@@ -283,6 +295,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
                 { "settlement_time_basis", n => { SettlementTimeBasis = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "transaction_hash", n => { TransactionHash = n.GetStringValue(); } },
+                { "uma", n => { Uma = n.GetObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma>(global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma.CreateFromDiscriminatorValue); } },
                 { "was_arbitrated", n => { WasArbitrated = n.GetBoolValue(); } },
                 { "was_disputed", n => { WasDisputed = n.GetBoolValue(); } },
             };
@@ -313,6 +326,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             writer.WriteStringValue("settlement_time_basis", SettlementTimeBasis);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("transaction_hash", TransactionHash);
+            writer.WriteObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.EnvelopeVecResolutionDataItemUma>("uma", Uma);
             writer.WriteBoolValue("was_arbitrated", WasArbitrated);
             writer.WriteBoolValue("was_disputed", WasDisputed);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

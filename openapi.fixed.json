@@ -36101,6 +36101,83 @@
           ]
         }
       },
+      "EnvelopeVecResolutionDataItemUma": {
+        "required": [
+          "state",
+          "cycle",
+          "requested_at",
+          "proposal_count",
+          "dispute_count"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "cycle": {
+            "type": "integer",
+            "description": "Current request cycle, 1-based.",
+            "format": "int32"
+          },
+          "dispute": {
+            "$ref": "#/components/schemas/ResolutionUmaDisputeComposed"
+          },
+          "dispute_count": {
+            "type": "integer",
+            "description": "Disputes raised across every cycle.",
+            "format": "int32"
+          },
+          "proposal": {
+            "$ref": "#/components/schemas/ResolutionUmaProposalComposed"
+          },
+          "proposal_count": {
+            "type": "integer",
+            "description": "Proposals made across every cycle.",
+            "format": "int32"
+          },
+          "request_log_index": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Log index of that request within its transaction.",
+            "format": "int64"
+          },
+          "request_transaction_hash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Transaction of the current cycle\u0027s UMA price request."
+          },
+          "requested_at": {
+            "type": "string",
+            "description": "When the current cycle was requested, RFC3339 UTC."
+          },
+          "settled_price": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Price UMA settled on as a numeric string (1e18 scale); present when\n\u0060state\u0060 is \u0060settled\u0060."
+          },
+          "state": {
+            "type": "string",
+            "description": "\u0060requested\u0060 (awaiting a proposal), \u0060proposed\u0060 (a proposal in or past\nits challenge window), \u0060disputed\u0060 (the current cycle\u0027s proposal went\nto a UMA vote) or \u0060settled\u0060 (UMA returned a price to the market)."
+          }
+        },
+        "description": "UMA Optimistic Oracle state behind a native V2 market resolved through\nUMA; absent on every other row. \u0060status\u0060 stays the market\u0027s own\nresolution state, which only moves once UMA settles.",
+        "x-client-original-nullable-union": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/EnvelopeVecResolutionDataItemUmaOneOf2"
+            }
+          ]
+        }
+      },
       "EnvelopeVecTokenRefDataItemModule": {
         "enum": [
           "v1_ctf",
@@ -36456,6 +36533,100 @@
           }
         },
         "description": "Paging envelope: follow \u0060next_cursor\u0060 until \u0060null\u0060."
+      },
+      "ResolutionUmaDisputeComposed": {
+        "required": [
+          "disputer",
+          "disputed_at",
+          "transaction_hash",
+          "log_index"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "disputed_at": {
+            "type": "string",
+            "description": "When the dispute was raised, RFC3339 UTC."
+          },
+          "disputer": {
+            "type": "string",
+            "description": "Address that disputed."
+          },
+          "log_index": {
+            "type": "integer",
+            "description": "Log index of the dispute within its transaction.",
+            "format": "int64"
+          },
+          "transaction_hash": {
+            "type": "string",
+            "description": "Transaction of the dispute."
+          }
+        },
+        "description": "The current cycle\u0027s dispute, when one was raised.",
+        "x-client-original-nullable-union": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/ResolutionUmaDisputeComposedOneOf2"
+            }
+          ]
+        }
+      },
+      "ResolutionUmaProposalComposed": {
+        "required": [
+          "proposer",
+          "price",
+          "proposed_at",
+          "expires_at",
+          "transaction_hash",
+          "log_index"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "description": "End of the proposal\u0027s challenge window, RFC3339 UTC."
+          },
+          "log_index": {
+            "type": "integer",
+            "description": "Log index of the proposal within its transaction.",
+            "format": "int64"
+          },
+          "price": {
+            "type": "string",
+            "description": "Proposed price as a numeric string (1e18 scale)."
+          },
+          "proposed_at": {
+            "type": "string",
+            "description": "When the proposal was made, RFC3339 UTC."
+          },
+          "proposer": {
+            "type": "string",
+            "description": "Address that proposed."
+          },
+          "transaction_hash": {
+            "type": "string",
+            "description": "Transaction of the proposal."
+          }
+        },
+        "description": "The current cycle\u0027s proposal, when one was made.",
+        "x-client-original-nullable-union": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/ResolutionUmaProposalComposedOneOf2"
+            }
+          ]
+        }
       },
       "SnapshotSummaryValueBySource": {
         "required": [
@@ -37039,7 +37210,7 @@
               "null",
               "string"
             ],
-            "description": "UMA question id serving the row; absent on condition-keyed rows."
+            "description": "UMA question id serving the row. On a native V2 market resolved\nthrough UMA it is keccak256 of the request rules: shown for linking to\nUMA, not accepted by the \u0060question_id\u0060 filter (query those markets by\ncondition or event). Absent on other condition-keyed rows."
           },
           "reporter": {
             "type": [
@@ -37091,6 +37262,9 @@
           "transaction_hash": {
             "type": "string",
             "description": "Transaction of the latest lifecycle event; empty on condition-keyed\nrows without one."
+          },
+          "uma": {
+            "$ref": "#/components/schemas/EnvelopeVecResolutionDataItemUma"
           },
           "was_arbitrated": {
             "type": [
@@ -42147,7 +42321,7 @@
             "null",
             "string"
           ],
-          "description": "UMA question id serving the row; absent on condition-keyed rows."
+          "description": "UMA question id serving the row. On a native V2 market resolved\nthrough UMA it is keccak256 of the request rules: shown for linking to\nUMA, not accepted by the \u0060question_id\u0060 filter (query those markets by\ncondition or event). Absent on other condition-keyed rows."
         },
         "reporter": {
           "type": [
@@ -42200,6 +42374,9 @@
           "type": "string",
           "description": "Transaction of the latest lifecycle event; empty on condition-keyed\nrows without one."
         },
+        "uma": {
+          "$ref": "#/components/schemas/ResolutionUmaComposed"
+        },
         "was_arbitrated": {
           "type": [
             "null",
@@ -42213,6 +42390,138 @@
         }
       },
       "description": "One non-paginated \u0060/v2/resolutions\u0060 row. UMA lifecycle rows populate the\nnumeric-string price fields; direct question lookups omit \u0060condition_id\u0060,\nwhile condition/event lookups retain both the selected condition and backing\nUMA question. Native V2 and terminal CTF rows populate condition lifecycle,\npayout, provenance, and finality fields where those sources provide them."
+    },
+    "ResolutionUma": {
+      "required": [
+        "state",
+        "cycle",
+        "requested_at",
+        "proposal_count",
+        "dispute_count"
+      ],
+      "type": "object",
+      "properties": {
+        "cycle": {
+          "type": "integer",
+          "description": "Current request cycle, 1-based.",
+          "format": "int32"
+        },
+        "dispute": {
+          "$ref": "#/components/schemas/ResolutionUmaDisputeComposed"
+        },
+        "dispute_count": {
+          "type": "integer",
+          "description": "Disputes raised across every cycle.",
+          "format": "int32"
+        },
+        "proposal": {
+          "$ref": "#/components/schemas/ResolutionUmaProposalComposed"
+        },
+        "proposal_count": {
+          "type": "integer",
+          "description": "Proposals made across every cycle.",
+          "format": "int32"
+        },
+        "request_log_index": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Log index of that request within its transaction.",
+          "format": "int64"
+        },
+        "request_transaction_hash": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Transaction of the current cycle\u0027s UMA price request."
+        },
+        "requested_at": {
+          "type": "string",
+          "description": "When the current cycle was requested, RFC3339 UTC."
+        },
+        "settled_price": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Price UMA settled on as a numeric string (1e18 scale); present when\n\u0060state\u0060 is \u0060settled\u0060."
+        },
+        "state": {
+          "type": "string",
+          "description": "\u0060requested\u0060 (awaiting a proposal), \u0060proposed\u0060 (a proposal in or past\nits challenge window), \u0060disputed\u0060 (the current cycle\u0027s proposal went\nto a UMA vote) or \u0060settled\u0060 (UMA returned a price to the market)."
+        }
+      },
+      "description": "The UMA request behind a native V2 market. Each dispute starts a new\nrequest cycle; \u0060proposal\u0060 and \u0060dispute\u0060 describe the current cycle only,\nwhile the counts span every cycle."
+    },
+    "ResolutionUmaDispute": {
+      "required": [
+        "disputer",
+        "disputed_at",
+        "transaction_hash",
+        "log_index"
+      ],
+      "type": "object",
+      "properties": {
+        "disputed_at": {
+          "type": "string",
+          "description": "When the dispute was raised, RFC3339 UTC."
+        },
+        "disputer": {
+          "type": "string",
+          "description": "Address that disputed."
+        },
+        "log_index": {
+          "type": "integer",
+          "description": "Log index of the dispute within its transaction.",
+          "format": "int64"
+        },
+        "transaction_hash": {
+          "type": "string",
+          "description": "Transaction of the dispute."
+        }
+      },
+      "description": "A dispute on the current UMA request cycle."
+    },
+    "ResolutionUmaProposal": {
+      "required": [
+        "proposer",
+        "price",
+        "proposed_at",
+        "expires_at",
+        "transaction_hash",
+        "log_index"
+      ],
+      "type": "object",
+      "properties": {
+        "expires_at": {
+          "type": "string",
+          "description": "End of the proposal\u0027s challenge window, RFC3339 UTC."
+        },
+        "log_index": {
+          "type": "integer",
+          "description": "Log index of the proposal within its transaction.",
+          "format": "int64"
+        },
+        "price": {
+          "type": "string",
+          "description": "Proposed price as a numeric string (1e18 scale)."
+        },
+        "proposed_at": {
+          "type": "string",
+          "description": "When the proposal was made, RFC3339 UTC."
+        },
+        "proposer": {
+          "type": "string",
+          "description": "Address that proposed."
+        },
+        "transaction_hash": {
+          "type": "string",
+          "description": "Transaction of the proposal."
+        }
+      },
+      "description": "A proposal on the current UMA request cycle."
     },
     "ServiceStatus": {
       "required": [
@@ -44124,6 +44433,83 @@
         "$ref": "#/components/schemas/GenericRejected"
       }
     },
+    "ResolutionUmaComposed": {
+      "required": [
+        "state",
+        "cycle",
+        "requested_at",
+        "proposal_count",
+        "dispute_count"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "cycle": {
+          "type": "integer",
+          "description": "Current request cycle, 1-based.",
+          "format": "int32"
+        },
+        "dispute": {
+          "$ref": "#/components/schemas/ResolutionUmaDisputeComposed"
+        },
+        "dispute_count": {
+          "type": "integer",
+          "description": "Disputes raised across every cycle.",
+          "format": "int32"
+        },
+        "proposal": {
+          "$ref": "#/components/schemas/ResolutionUmaProposalComposed"
+        },
+        "proposal_count": {
+          "type": "integer",
+          "description": "Proposals made across every cycle.",
+          "format": "int32"
+        },
+        "request_log_index": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Log index of that request within its transaction.",
+          "format": "int64"
+        },
+        "request_transaction_hash": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Transaction of the current cycle\u0027s UMA price request."
+        },
+        "requested_at": {
+          "type": "string",
+          "description": "When the current cycle was requested, RFC3339 UTC."
+        },
+        "settled_price": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Price UMA settled on as a numeric string (1e18 scale); present when\n\u0060state\u0060 is \u0060settled\u0060."
+        },
+        "state": {
+          "type": "string",
+          "description": "\u0060requested\u0060 (awaiting a proposal), \u0060proposed\u0060 (a proposal in or past\nits challenge window), \u0060disputed\u0060 (the current cycle\u0027s proposal went\nto a UMA vote) or \u0060settled\u0060 (UMA returned a price to the market)."
+        }
+      },
+      "description": "UMA Optimistic Oracle state behind a native V2 market resolved through\nUMA; absent on every other row. \u0060status\u0060 stays the market\u0027s own\nresolution state, which only moves once UMA settles.",
+      "x-client-original-nullable-union": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/components/schemas/ResolutionUmaComposedOneOf2"
+          }
+        ]
+      }
+    },
     "TokenRefModule": {
       "enum": [
         "v1_ctf",
@@ -45342,6 +45728,70 @@
       },
       "description": "Newest persisted cumulative all-time PnL point, or \u0060null\u0060 when absent."
     },
+    "EnvelopeVecResolutionDataItemUmaOneOf2": {
+      "required": [
+        "state",
+        "cycle",
+        "requested_at",
+        "proposal_count",
+        "dispute_count"
+      ],
+      "type": "object",
+      "properties": {
+        "cycle": {
+          "type": "integer",
+          "description": "Current request cycle, 1-based.",
+          "format": "int32"
+        },
+        "dispute": {
+          "$ref": "#/components/schemas/ResolutionUmaDisputeComposed"
+        },
+        "dispute_count": {
+          "type": "integer",
+          "description": "Disputes raised across every cycle.",
+          "format": "int32"
+        },
+        "proposal": {
+          "$ref": "#/components/schemas/ResolutionUmaProposalComposed"
+        },
+        "proposal_count": {
+          "type": "integer",
+          "description": "Proposals made across every cycle.",
+          "format": "int32"
+        },
+        "request_log_index": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Log index of that request within its transaction.",
+          "format": "int64"
+        },
+        "request_transaction_hash": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Transaction of the current cycle\u0027s UMA price request."
+        },
+        "requested_at": {
+          "type": "string",
+          "description": "When the current cycle was requested, RFC3339 UTC."
+        },
+        "settled_price": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Price UMA settled on as a numeric string (1e18 scale); present when\n\u0060state\u0060 is \u0060settled\u0060."
+        },
+        "state": {
+          "type": "string",
+          "description": "\u0060requested\u0060 (awaiting a proposal), \u0060proposed\u0060 (a proposal in or past\nits challenge window), \u0060disputed\u0060 (the current cycle\u0027s proposal went\nto a UMA vote) or \u0060settled\u0060 (UMA returned a price to the market)."
+        }
+      },
+      "description": "UMA Optimistic Oracle state behind a native V2 market resolved through\nUMA; absent on every other row. \u0060status\u0060 stays the market\u0027s own\nresolution state, which only moves once UMA settles."
+    },
     "IngestionFreshnessMostLaggedOneOf2": {
       "required": [
         "source",
@@ -45412,6 +45862,138 @@
         }
       },
       "description": "The day\u0027s totals; present on the first page only."
+    },
+    "ResolutionUmaComposedOneOf2": {
+      "required": [
+        "state",
+        "cycle",
+        "requested_at",
+        "proposal_count",
+        "dispute_count"
+      ],
+      "type": "object",
+      "properties": {
+        "cycle": {
+          "type": "integer",
+          "description": "Current request cycle, 1-based.",
+          "format": "int32"
+        },
+        "dispute": {
+          "$ref": "#/components/schemas/ResolutionUmaDisputeComposed"
+        },
+        "dispute_count": {
+          "type": "integer",
+          "description": "Disputes raised across every cycle.",
+          "format": "int32"
+        },
+        "proposal": {
+          "$ref": "#/components/schemas/ResolutionUmaProposalComposed"
+        },
+        "proposal_count": {
+          "type": "integer",
+          "description": "Proposals made across every cycle.",
+          "format": "int32"
+        },
+        "request_log_index": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "Log index of that request within its transaction.",
+          "format": "int64"
+        },
+        "request_transaction_hash": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Transaction of the current cycle\u0027s UMA price request."
+        },
+        "requested_at": {
+          "type": "string",
+          "description": "When the current cycle was requested, RFC3339 UTC."
+        },
+        "settled_price": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Price UMA settled on as a numeric string (1e18 scale); present when\n\u0060state\u0060 is \u0060settled\u0060."
+        },
+        "state": {
+          "type": "string",
+          "description": "\u0060requested\u0060 (awaiting a proposal), \u0060proposed\u0060 (a proposal in or past\nits challenge window), \u0060disputed\u0060 (the current cycle\u0027s proposal went\nto a UMA vote) or \u0060settled\u0060 (UMA returned a price to the market)."
+        }
+      },
+      "description": "UMA Optimistic Oracle state behind a native V2 market resolved through\nUMA; absent on every other row. \u0060status\u0060 stays the market\u0027s own\nresolution state, which only moves once UMA settles."
+    },
+    "ResolutionUmaDisputeComposedOneOf2": {
+      "required": [
+        "disputer",
+        "disputed_at",
+        "transaction_hash",
+        "log_index"
+      ],
+      "type": "object",
+      "properties": {
+        "disputed_at": {
+          "type": "string",
+          "description": "When the dispute was raised, RFC3339 UTC."
+        },
+        "disputer": {
+          "type": "string",
+          "description": "Address that disputed."
+        },
+        "log_index": {
+          "type": "integer",
+          "description": "Log index of the dispute within its transaction.",
+          "format": "int64"
+        },
+        "transaction_hash": {
+          "type": "string",
+          "description": "Transaction of the dispute."
+        }
+      },
+      "description": "The current cycle\u0027s dispute, when one was raised."
+    },
+    "ResolutionUmaProposalComposedOneOf2": {
+      "required": [
+        "proposer",
+        "price",
+        "proposed_at",
+        "expires_at",
+        "transaction_hash",
+        "log_index"
+      ],
+      "type": "object",
+      "properties": {
+        "expires_at": {
+          "type": "string",
+          "description": "End of the proposal\u0027s challenge window, RFC3339 UTC."
+        },
+        "log_index": {
+          "type": "integer",
+          "description": "Log index of the proposal within its transaction.",
+          "format": "int64"
+        },
+        "price": {
+          "type": "string",
+          "description": "Proposed price as a numeric string (1e18 scale)."
+        },
+        "proposed_at": {
+          "type": "string",
+          "description": "When the proposal was made, RFC3339 UTC."
+        },
+        "proposer": {
+          "type": "string",
+          "description": "Address that proposed."
+        },
+        "transaction_hash": {
+          "type": "string",
+          "description": "Transaction of the proposal."
+        }
+      },
+      "description": "The current cycle\u0027s proposal, when one was made."
     },
     "UserStatsAllTimePnlOneOf2": {
       "required": [
