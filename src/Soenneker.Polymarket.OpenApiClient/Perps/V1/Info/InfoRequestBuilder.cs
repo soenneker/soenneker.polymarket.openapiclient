@@ -5,6 +5,8 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Assets;
 using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Bbo;
 using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Book;
+using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.BookDepth;
+using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.BookHistory;
 using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Builder;
 using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Competition;
 using Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Competitions;
@@ -55,6 +57,16 @@ namespace Soenneker.Polymarket.OpenApiClient.Perps.V1.Info
         public global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Book.BookRequestBuilder Book
         {
             get => new global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Book.BookRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The bookDepth property</summary>
+        public global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.BookDepth.BookDepthRequestBuilder BookDepth
+        {
+            get => new global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.BookDepth.BookDepthRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The bookHistory property</summary>
+        public global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.BookHistory.BookHistoryRequestBuilder BookHistory
+        {
+            get => new global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.BookHistory.BookHistoryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The builder property</summary>
         public global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Builder.BuilderRequestBuilder Builder
