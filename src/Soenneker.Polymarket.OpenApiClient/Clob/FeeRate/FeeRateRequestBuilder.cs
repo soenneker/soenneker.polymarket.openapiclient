@@ -21,6 +21,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob.FeeRate
         /// <summary>Gets an item from the Soenneker.Polymarket.OpenApiClient.clob.feeRate.item collection</summary>
         /// <param name="position">Token ID (asset ID)</param>
         /// <returns>A <see cref="global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.Item.WithTokenItemRequestBuilder"/></returns>
+        [Obsolete("")]
         public global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.Item.WithTokenItemRequestBuilder this[string position]
         {
             get
@@ -47,7 +48,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob.FeeRate
         {
         }
         /// <summary>
-        /// Retrieves the base fee rate for a specific token ID.The fee rate can be provided either as a query parameter or as a path parameter.
+        /// Deprecated. Returns the market&apos;s legacy base fee, which only shows whetherthe market charges fees: `1000` when it does, `0` when it does not. It isnot the rate charged on trades. To check whether a market charges fees,use Gamma&apos;s `feesEnabled`, or check that `fd` is present on`GET /clob-markets/{condition_id}`. For the rate, see[Trading Fees](/market-data/market-details#trading-fees).The token ID can be provided either as a query parameter or as a path parameter.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Polymarket.OpenApiClient.Models.FeeRate"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -55,6 +56,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob.FeeRate
         /// <exception cref="global::Soenneker.Polymarket.OpenApiClient.Models.ClobErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Polymarket.OpenApiClient.Models.ClobErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Polymarket.OpenApiClient.Models.ClobErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Polymarket.OpenApiClient.Models.FeeRate?> GetAsync(Action<RequestConfiguration<global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder.FeeRateRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -76,10 +78,11 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob.FeeRate
             return await RequestAdapter.SendAsync<global::Soenneker.Polymarket.OpenApiClient.Models.FeeRate>(requestInfo, global::Soenneker.Polymarket.OpenApiClient.Models.FeeRate.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves the base fee rate for a specific token ID.The fee rate can be provided either as a query parameter or as a path parameter.
+        /// Deprecated. Returns the market&apos;s legacy base fee, which only shows whetherthe market charges fees: `1000` when it does, `0` when it does not. It isnot the rate charged on trades. To check whether a market charges fees,use Gamma&apos;s `feesEnabled`, or check that `fd` is present on`GET /clob-markets/{condition_id}`. For the rate, see[Trading Fees](/market-data/market-details#trading-fees).The token ID can be provided either as a query parameter or as a path parameter.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder.FeeRateRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -99,12 +102,13 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob.FeeRate
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves the base fee rate for a specific token ID.The fee rate can be provided either as a query parameter or as a path parameter.
+        /// Deprecated. Returns the market&apos;s legacy base fee, which only shows whetherthe market charges fees: `1000` when it does, `0` when it does not. It isnot the rate charged on trades. To check whether a market charges fees,use Gamma&apos;s `feesEnabled`, or check that `fd` is present on`GET /clob-markets/{condition_id}`. For the rate, see[Trading Fees](/market-data/market-details#trading-fees).The token ID can be provided either as a query parameter or as a path parameter.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FeeRateRequestBuilderGetQueryParameters 

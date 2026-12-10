@@ -108,6 +108,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob
             get => new global::Soenneker.Polymarket.OpenApiClient.Clob.Data.DataRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The feeRate property</summary>
+        [Obsolete("")]
         public global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder FeeRate
         {
             get => new global::Soenneker.Polymarket.OpenApiClient.Clob.FeeRate.FeeRateRequestBuilder(PathParameters, RequestAdapter);

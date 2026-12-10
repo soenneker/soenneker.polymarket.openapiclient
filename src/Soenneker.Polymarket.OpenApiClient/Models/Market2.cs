@@ -156,7 +156,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         /// <summary>The is_50_50_outcome property</summary>
         public bool? Is5050Outcome { get => _explicitNullValueIs5050Outcome; set { _explicitNullValueIs5050Outcome = value; AdditionalData?.Remove("is_50_50_outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_50_50_outcome"); else _explicitNullProperties?.Remove("is_50_50_outcome"); } }
         private bool? _explicitNullValueIs5050Outcome = default!;
-        /// <summary>The maker_base_fee property</summary>
+        /// <summary>Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; read the market&apos;s fee schedule instead.</summary>
+        [Obsolete("")]
         public long? MakerBaseFee { get => _explicitNullValueMakerBaseFee; set { _explicitNullValueMakerBaseFee = value; AdditionalData?.Remove("maker_base_fee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maker_base_fee"); else _explicitNullProperties?.Remove("maker_base_fee"); } }
         private long? _explicitNullValueMakerBaseFee = default!;
         /// <summary>The market_slug property</summary>
@@ -244,7 +245,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public List<string> Tags { get => _explicitNullValueTags; set { _explicitNullValueTags = value; AdditionalData?.Remove("tags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags"); else _explicitNullProperties?.Remove("tags"); } }
         private List<string> _explicitNullValueTags = default!;
 #endif
-        /// <summary>The taker_base_fee property</summary>
+        /// <summary>Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; read the market&apos;s fee schedule instead.</summary>
+        [Obsolete("")]
         public long? TakerBaseFee { get => _explicitNullValueTakerBaseFee; set { _explicitNullValueTakerBaseFee = value; AdditionalData?.Remove("taker_base_fee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("taker_base_fee"); else _explicitNullProperties?.Remove("taker_base_fee"); } }
         private long? _explicitNullValueTakerBaseFee = default!;
         /// <summary>The tokens property</summary>

@@ -49,7 +49,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string AssetId { get => _explicitNullValueAssetId; set { _explicitNullValueAssetId = value; AdditionalData?.Remove("asset_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asset_id"); else _explicitNullProperties?.Remove("asset_id"); } }
         private string _explicitNullValueAssetId = default!;
 #endif
-        /// <summary>Fee rate in basis points</summary>
+        /// <summary>Deprecated. Empty or `0`; it does not show the fee charged. Fees are set at match time from the market&apos;s fee schedule.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FeeRateBps { get => _explicitNullValueFeeRateBps; set { _explicitNullValueFeeRateBps = value; AdditionalData?.Remove("fee_rate_bps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fee_rate_bps"); else _explicitNullProperties?.Remove("fee_rate_bps"); } }

@@ -65,7 +65,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         /// <summary>Whether taker order delay is enabled for this market. When true, marketable orders are held for the 250 ms taker-delay window before synchronous processing. This field is omitted when false.</summary>
         public bool? Itode { get => _explicitNullValueItode; set { _explicitNullValueItode = value; AdditionalData?.Remove("itode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("itode"); else _explicitNullProperties?.Remove("itode"); } }
         private bool? _explicitNullValueItode = default!;
-        /// <summary>Maker base fee in basis points</summary>
+        /// <summary>Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; use `fd`, which is present only when the market charges fees.</summary>
+        [Obsolete("")]
         public long? Mbf { get => _explicitNullValueMbf; set { _explicitNullValueMbf = value; AdditionalData?.Remove("mbf"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mbf"); else _explicitNullProperties?.Remove("mbf"); } }
         private long? _explicitNullValueMbf = default!;
         /// <summary>Minimum order size</summary>
@@ -100,7 +101,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public List<global::Soenneker.Polymarket.OpenApiClient.Models.ClobToken2> T { get => _explicitNullValueT; set { _explicitNullValueT = value; AdditionalData?.Remove("t"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("t"); else _explicitNullProperties?.Remove("t"); } }
         private List<global::Soenneker.Polymarket.OpenApiClient.Models.ClobToken2> _explicitNullValueT = default!;
 #endif
-        /// <summary>Taker base fee in basis points</summary>
+        /// <summary>Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; use `fd`, which is present only when the market charges fees.</summary>
+        [Obsolete("")]
         public long? Tbf { get => _explicitNullValueTbf; set { _explicitNullValueTbf = value; AdditionalData?.Remove("tbf"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tbf"); else _explicitNullProperties?.Remove("tbf"); } }
         private long? _explicitNullValueTbf = default!;
         /// <summary>

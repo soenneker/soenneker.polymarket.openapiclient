@@ -38,8 +38,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             else if (parseNode.GetChildNode("market") is { } nullNodeMarket && nullNodeMarket.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Market = null;
             if (parseNode.GetChildNode("match_time") is null) { _explicitNullValueMatchTime = default!; _explicitNullProperties?.Remove("match_time"); }
             else if (parseNode.GetChildNode("match_time") is { } nullNodeMatchTime && nullNodeMatchTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MatchTime = null;
-            if (parseNode.GetChildNode("match_time_nano") is null) { _explicitNullValueMatchTimeNano = default!; _explicitNullProperties?.Remove("match_time_nano"); }
-            else if (parseNode.GetChildNode("match_time_nano") is { } nullNodeMatchTimeNano && nullNodeMatchTimeNano.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MatchTimeNano = null;
+            if (parseNode.GetChildNode("match_time_micro") is null) { _explicitNullValueMatchTimeMicro = default!; _explicitNullProperties?.Remove("match_time_micro"); }
+            else if (parseNode.GetChildNode("match_time_micro") is { } nullNodeMatchTimeMicro && nullNodeMatchTimeMicro.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MatchTimeMicro = null;
             if (parseNode.GetChildNode("outcome") is null) { _explicitNullValueOutcome = default!; _explicitNullProperties?.Remove("outcome"); }
             else if (parseNode.GetChildNode("outcome") is { } nullNodeOutcome && nullNodeOutcome.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Outcome = null;
             if (parseNode.GetChildNode("owner") is null) { _explicitNullValueOwner = default!; _explicitNullProperties?.Remove("owner"); }
@@ -85,7 +85,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string ErrMsg { get => _explicitNullValueErrMsg; set { _explicitNullValueErrMsg = value; AdditionalData?.Remove("err_msg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("err_msg"); else _explicitNullProperties?.Remove("err_msg"); } }
         private string _explicitNullValueErrMsg = default!;
 #endif
-        /// <summary>Fee rate in basis points</summary>
+        /// <summary>Deprecated. Always `0`; it does not show the fee charged. Fees are set at match time from the market&apos;s fee schedule.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FeeRateBps { get => _explicitNullValueFeeRateBps; set { _explicitNullValueFeeRateBps = value; AdditionalData?.Remove("fee_rate_bps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fee_rate_bps"); else _explicitNullProperties?.Remove("fee_rate_bps"); } }
@@ -155,15 +156,15 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string MatchTime { get => _explicitNullValueMatchTime; set { _explicitNullValueMatchTime = value; AdditionalData?.Remove("match_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("match_time"); else _explicitNullProperties?.Remove("match_time"); } }
         private string _explicitNullValueMatchTime = default!;
 #endif
-        /// <summary>Match time in nanoseconds</summary>
+        /// <summary>Match time as a Unix timestamp in microseconds. Omitted for older trades without a stored match timestamp.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? MatchTimeNano { get => _explicitNullValueMatchTimeNano; set { _explicitNullValueMatchTimeNano = value; AdditionalData?.Remove("match_time_nano"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("match_time_nano"); else _explicitNullProperties?.Remove("match_time_nano"); } }
-        private string? _explicitNullValueMatchTimeNano = default!;
+        public string? MatchTimeMicro { get => _explicitNullValueMatchTimeMicro; set { _explicitNullValueMatchTimeMicro = value; AdditionalData?.Remove("match_time_micro"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("match_time_micro"); else _explicitNullProperties?.Remove("match_time_micro"); } }
+        private string? _explicitNullValueMatchTimeMicro = default!;
 #nullable restore
 #else
-        public string MatchTimeNano { get => _explicitNullValueMatchTimeNano; set { _explicitNullValueMatchTimeNano = value; AdditionalData?.Remove("match_time_nano"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("match_time_nano"); else _explicitNullProperties?.Remove("match_time_nano"); } }
-        private string _explicitNullValueMatchTimeNano = default!;
+        public string MatchTimeMicro { get => _explicitNullValueMatchTimeMicro; set { _explicitNullValueMatchTimeMicro = value; AdditionalData?.Remove("match_time_micro"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("match_time_micro"); else _explicitNullProperties?.Remove("match_time_micro"); } }
+        private string _explicitNullValueMatchTimeMicro = default!;
 #endif
         /// <summary>Market outcome</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -269,7 +270,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
                 { "maker_orders", n => { MakerOrders = n.GetCollectionOfObjectValues<global::Soenneker.Polymarket.OpenApiClient.Models.ClobTradeMakerOrdersItem>(global::Soenneker.Polymarket.OpenApiClient.Models.ClobTradeMakerOrdersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "market", n => { Market = n.GetStringValue(); } },
                 { "match_time", n => { MatchTime = n.GetStringValue(); } },
-                { "match_time_nano", n => { MatchTimeNano = n.GetStringValue(); } },
+                { "match_time_micro", n => { MatchTimeMicro = n.GetStringValue(); } },
                 { "outcome", n => { Outcome = n.GetStringValue(); } },
                 { "owner", n => { Owner = n.GetStringValue(); } },
                 { "price", n => { Price = n.GetStringValue(); } },
@@ -298,7 +299,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Polymarket.OpenApiClient.Models.ClobTradeMakerOrdersItem>("maker_orders", MakerOrders);
             writer.WriteStringValue("market", Market);
             writer.WriteStringValue("match_time", MatchTime);
-            writer.WriteStringValue("match_time_nano", MatchTimeNano);
+            writer.WriteStringValue("match_time_micro", MatchTimeMicro);
             writer.WriteStringValue("outcome", Outcome);
             writer.WriteStringValue("owner", Owner);
             writer.WriteStringValue("price", Price);

@@ -18,10 +18,14 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("effective_limits") is null) { _explicitNullValueEffectiveLimits = default!; _explicitNullProperties?.Remove("effective_limits"); }
+            else if (parseNode.GetChildNode("effective_limits") is { } nullNodeEffectiveLimits && nullNodeEffectiveLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EffectiveLimits = null;
             if (parseNode.GetChildNode("next_tier_threshold") is null) { _explicitNullValueNextTierThreshold = default!; _explicitNullProperties?.Remove("next_tier_threshold"); }
             else if (parseNode.GetChildNode("next_tier_threshold") is { } nullNodeNextTierThreshold && nullNodeNextTierThreshold.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextTierThreshold = null;
             if (parseNode.GetChildNode("period") is null) { _explicitNullValuePeriod = default!; _explicitNullProperties?.Remove("period"); }
             else if (parseNode.GetChildNode("period") is { } nullNodePeriod && nullNodePeriod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Period = null;
+            if (parseNode.GetChildNode("rate_limit_multiplier") is null) { _explicitNullValueRateLimitMultiplier = default!; _explicitNullProperties?.Remove("rate_limit_multiplier"); }
+            else if (parseNode.GetChildNode("rate_limit_multiplier") is { } nullNodeRateLimitMultiplier && nullNodeRateLimitMultiplier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RateLimitMultiplier = null;
             if (parseNode.GetChildNode("tier") is null) { _explicitNullValueTier = default!; _explicitNullProperties?.Remove("tier"); }
             else if (parseNode.GetChildNode("tier") is { } nullNodeTier && nullNodeTier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tier = null;
             if (parseNode.GetChildNode("tier_details") is null) { _explicitNullValueTierDetails = default!; _explicitNullProperties?.Remove("tier_details"); }
@@ -32,12 +36,25 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Your tier&apos;s limits after the rate-limit multiplier. These are the limits enforced on your signer</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits? EffectiveLimits { get => _explicitNullValueEffectiveLimits; set { _explicitNullValueEffectiveLimits = value; AdditionalData?.Remove("effective_limits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("effective_limits"); else _explicitNullProperties?.Remove("effective_limits"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits? _explicitNullValueEffectiveLimits = default!;
+#nullable restore
+#else
+        public global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits EffectiveLimits { get => _explicitNullValueEffectiveLimits; set { _explicitNullValueEffectiveLimits = value; AdditionalData?.Remove("effective_limits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("effective_limits"); else _explicitNullProperties?.Remove("effective_limits"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits _explicitNullValueEffectiveLimits = default!;
+#endif
         /// <summary>30-day volume needed for the next tier. Omitted at the top tier and for manually assigned tiers</summary>
         public int? NextTierThreshold { get => _explicitNullValueNextTierThreshold; set { _explicitNullValueNextTierThreshold = value; AdditionalData?.Remove("next_tier_threshold"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_tier_threshold"); else _explicitNullProperties?.Remove("next_tier_threshold"); } }
         private int? _explicitNullValueNextTierThreshold = default!;
         /// <summary>Length of the volume window, in days</summary>
         public int? Period { get => _explicitNullValuePeriod; set { _explicitNullValuePeriod = value; AdditionalData?.Remove("period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("period"); else _explicitNullProperties?.Remove("period"); } }
         private int? _explicitNullValuePeriod = default!;
+        /// <summary>Global multiplier applied to every tier&apos;s limits, greater than 0 and at most 1. See [Rate-Limit Multiplier](/api-reference/trading-rate-limits#rate-limit-multiplier)</summary>
+        public double? RateLimitMultiplier { get => _explicitNullValueRateLimitMultiplier; set { _explicitNullValueRateLimitMultiplier = value; AdditionalData?.Remove("rate_limit_multiplier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rate_limit_multiplier"); else _explicitNullProperties?.Remove("rate_limit_multiplier"); } }
+        private double? _explicitNullValueRateLimitMultiplier = default!;
         /// <summary>Tier currently applied to your signer</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,10 +108,12 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "effective_limits", n => { EffectiveLimits = n.GetObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits>(global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits.CreateFromDiscriminatorValue); } },
                 { "next_tier_threshold", n => { NextTierThreshold = n.GetIntValue(); } },
                 { "period", n => { Period = n.GetIntValue(); } },
+                { "rate_limit_multiplier", n => { RateLimitMultiplier = n.GetDoubleValue(); } },
                 { "tier", n => { Tier = n.GetStringValue(); } },
                 { "tier_details", n => { TierDetails = n.GetObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitTierDetails>(global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitTierDetails.CreateFromDiscriminatorValue); } },
                 { "usdc_volume", n => { UsdcVolume = n.GetStringValue(); } },
@@ -107,8 +126,10 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitEffectiveLimits>("effective_limits", EffectiveLimits);
             writer.WriteIntValue("next_tier_threshold", NextTierThreshold);
             writer.WriteIntValue("period", Period);
+            writer.WriteDoubleValue("rate_limit_multiplier", RateLimitMultiplier);
             writer.WriteStringValue("tier", Tier);
             writer.WriteObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.RateLimitTierDetails>("tier_details", TierDetails);
             writer.WriteStringValue("usdc_volume", UsdcVolume);

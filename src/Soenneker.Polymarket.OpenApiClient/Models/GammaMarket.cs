@@ -493,7 +493,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public global::Soenneker.Polymarket.OpenApiClient.Models.FeeSchedule FeeSchedule { get => _explicitNullValueFeeSchedule; set { _explicitNullValueFeeSchedule = value; AdditionalData?.Remove("feeSchedule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feeSchedule"); else _explicitNullProperties?.Remove("feeSchedule"); } }
         private global::Soenneker.Polymarket.OpenApiClient.Models.FeeSchedule _explicitNullValueFeeSchedule = default!;
 #endif
-        /// <summary>The feesEnabled property</summary>
+        /// <summary>Whether the market charges trading fees. Read the rate from `feeSchedule`.</summary>
         public bool? FeesEnabled { get => _explicitNullValueFeesEnabled; set { _explicitNullValueFeesEnabled = value; AdditionalData?.Remove("feesEnabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feesEnabled"); else _explicitNullProperties?.Remove("feesEnabled"); } }
         private bool? _explicitNullValueFeesEnabled = default!;
         /// <summary>The formatType property</summary>
@@ -667,7 +667,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string MailchimpTag { get => _explicitNullValueMailchimpTag; set { _explicitNullValueMailchimpTag = value; AdditionalData?.Remove("mailchimpTag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mailchimpTag"); else _explicitNullProperties?.Remove("mailchimpTag"); } }
         private string _explicitNullValueMailchimpTag = default!;
 #endif
-        /// <summary>The makerBaseFee property</summary>
+        /// <summary>Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; use `feesEnabled` to check whether the market charges fees and `feeSchedule` for the rate.</summary>
+        [Obsolete("")]
         public int? MakerBaseFee { get => _explicitNullValueMakerBaseFee; set { _explicitNullValueMakerBaseFee = value; AdditionalData?.Remove("makerBaseFee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("makerBaseFee"); else _explicitNullProperties?.Remove("makerBaseFee"); } }
         private int? _explicitNullValueMakerBaseFee = default!;
         /// <summary>The manualActivation property</summary>
@@ -921,7 +922,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public List<global::Soenneker.Polymarket.OpenApiClient.Models.Tag> Tags { get => _explicitNullValueTags; set { _explicitNullValueTags = value; AdditionalData?.Remove("tags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags"); else _explicitNullProperties?.Remove("tags"); } }
         private List<global::Soenneker.Polymarket.OpenApiClient.Models.Tag> _explicitNullValueTags = default!;
 #endif
-        /// <summary>The takerBaseFee property</summary>
+        /// <summary>Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; use `feesEnabled` to check whether the market charges fees and `feeSchedule` for the rate.</summary>
+        [Obsolete("")]
         public int? TakerBaseFee { get => _explicitNullValueTakerBaseFee; set { _explicitNullValueTakerBaseFee = value; AdditionalData?.Remove("takerBaseFee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("takerBaseFee"); else _explicitNullProperties?.Remove("takerBaseFee"); } }
         private int? _explicitNullValueTakerBaseFee = default!;
         /// <summary>The teamAID property</summary>

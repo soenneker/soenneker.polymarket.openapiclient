@@ -9057,6 +9057,12 @@
                     "value": {
                       "error": "order 0xabc... is invalid. Price (100) breaks minimum tick size rule: 0.1"
                     }
+                  },
+                  "missing_approval": {
+                    "summary": "Missing on-chain trading approval",
+                    "value": {
+                      "error": "not enough balance / allowance: the allowance is not enough -\u003E spender: 0xE111180000d2663C0091e4f400237545B87B996B, missing approvals: UsdcExchange"
+                    }
                   }
                 }
               }
@@ -9467,6 +9473,12 @@
                     "summary": "Closed only mode violation",
                     "value": {
                       "error": "\u00270x1234...\u0027 address in closed only mode"
+                    }
+                  },
+                  "missing_approval": {
+                    "summary": "Missing on-chain trading approval (rejects whole batch)",
+                    "value": {
+                      "error": "not enough balance / allowance: the allowance is not enough -\u003E spender: 0xE111180000d2663C0091e4f400237545B87B996B, missing approvals: UsdcExchange"
                     }
                   }
                 }
@@ -11220,7 +11232,7 @@
           "Market Data"
         ],
         "summary": "Get fee rate",
-        "description": "Retrieves the base fee rate for a specific token ID.\nThe fee rate can be provided either as a query parameter or as a path parameter.\n",
+        "description": "Deprecated. Returns the market\u0027s legacy base fee, which only shows whether\nthe market charges fees: \u00601000\u0060 when it does, \u00600\u0060 when it does not. It is\nnot the rate charged on trades. To check whether a market charges fees,\nuse Gamma\u0027s \u0060feesEnabled\u0060, or check that \u0060fd\u0060 is present on\n\u0060GET /clob-markets/{condition_id}\u0060. For the rate, see\n[Trading Fees](/market-data/market-details#trading-fees).\nThe token ID can be provided either as a query parameter or as a path parameter.\n",
         "operationId": "ClobGetFeeRate",
         "parameters": [
           {
@@ -11242,7 +11254,7 @@
                   "$ref": "#/components/schemas/FeeRate"
                 },
                 "example": {
-                  "base_fee": 30
+                  "base_fee": 1000
                 }
               }
             }
@@ -11287,6 +11299,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [],
         "servers": [
           {
@@ -11306,7 +11319,7 @@
           "Market Data"
         ],
         "summary": "Get fee rate by path parameter",
-        "description": "Retrieves the base fee rate for a specific token ID using the token ID as a path parameter.\n",
+        "description": "Deprecated. Returns the market\u0027s legacy base fee, using the token ID as a\npath parameter. The value only shows whether the market charges fees:\n\u00601000\u0060 when it does, \u00600\u0060 when it does not. It is not the rate charged on\ntrades. To check whether a market charges fees, use Gamma\u0027s\n\u0060feesEnabled\u0060, or check that \u0060fd\u0060 is present on\n\u0060GET /clob-markets/{condition_id}\u0060. For the rate, see\n[Trading Fees](/market-data/market-details#trading-fees).\n",
         "operationId": "ClobGetFeeRateByPath",
         "parameters": [
           {
@@ -11329,7 +11342,7 @@
                   "$ref": "#/components/schemas/FeeRate"
                 },
                 "example": {
-                  "base_fee": 30
+                  "base_fee": 1000
                 }
               }
             }
@@ -11374,6 +11387,7 @@
             }
           }
         },
+        "deprecated": true,
         "security": [],
         "servers": [
           {
@@ -16052,7 +16066,7 @@
                           "asset_id": "15871154585880608648532107628464183779895785213830018178010423617714102767076",
                           "side": "BUY",
                           "size": "100000000",
-                          "fee_rate_bps": "30",
+                          "fee_rate_bps": "0",
                           "price": "0.5",
                           "status": "TRADE_STATUS_CONFIRMED",
                           "match_time": "1700000000",
@@ -16327,6 +16341,13 @@
                     "order_burst": 600,
                     "cancel_burst": 1200,
                     "allow_negative": true
+                  },
+                  "rate_limit_multiplier": 1,
+                  "effective_limits": {
+                    "order_rate_per_sec": 400,
+                    "order_burst": 600,
+                    "cancel_rate_per_sec": 800,
+                    "cancel_burst": 1200
                   }
                 }
               }
@@ -29969,9 +29990,10 @@
         "properties": {
           "base_fee": {
             "type": "integer",
-            "description": "Base fee in basis points",
+            "description": "Deprecated. \u00601000\u0060 when the market charges fees, \u00600\u0060 when it does not. Not a fee rate; read the market\u0027s fee schedule instead.",
             "format": "int64",
-            "example": 30
+            "example": 1000,
+            "deprecated": true
           }
         }
       },
@@ -30213,15 +30235,17 @@
           },
           "mbf": {
             "type": "integer",
-            "description": "Maker base fee in basis points",
+            "description": "Deprecated. Legacy maker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; use \u0060fd\u0060, which is present only when the market charges fees.",
             "format": "int64",
-            "example": 0
+            "example": 1000,
+            "deprecated": true
           },
           "tbf": {
             "type": "integer",
-            "description": "Taker base fee in basis points",
+            "description": "Deprecated. Legacy taker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; use \u0060fd\u0060, which is present only when the market charges fees.",
             "format": "int64",
-            "example": 0
+            "example": 1000,
+            "deprecated": true
           },
           "rfqe": {
             "type": "boolean",
@@ -30381,11 +30405,15 @@
           },
           "maker_base_fee": {
             "type": "integer",
-            "format": "int64"
+            "description": "Deprecated. Legacy maker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; read the market\u0027s fee schedule instead.",
+            "format": "int64",
+            "deprecated": true
           },
           "taker_base_fee": {
             "type": "integer",
-            "format": "int64"
+            "description": "Deprecated. Legacy taker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; read the market\u0027s fee schedule instead.",
+            "format": "int64",
+            "deprecated": true
           },
           "notifications_enabled": {
             "type": "boolean"
@@ -31449,8 +31477,9 @@
           },
           "fee_rate_bps": {
             "type": "string",
-            "description": "Fee rate in basis points",
-            "example": "30"
+            "description": "Deprecated. Always \u00600\u0060; it does not show the fee charged. Fees are set at match time from the market\u0027s fee schedule.",
+            "example": "0",
+            "deprecated": true
           },
           "price": {
             "type": "string",
@@ -31465,10 +31494,10 @@
             "description": "Match time (Unix timestamp)",
             "example": "1700000000"
           },
-          "match_time_nano": {
+          "match_time_micro": {
             "type": "string",
-            "description": "Match time in nanoseconds",
-            "example": "1700000000000000000"
+            "description": "Match time as a Unix timestamp in microseconds. Omitted for older trades without a stored match timestamp.",
+            "example": "1700000000000000"
           },
           "last_update": {
             "type": "string",
@@ -31811,9 +31840,44 @@
           "tier_details": {
             "description": "Rate, burst and negative-balance settings for the tier",
             "$ref": "#/components/schemas/RateLimitTierDetails"
+          },
+          "rate_limit_multiplier": {
+            "type": "number",
+            "description": "Global multiplier applied to every tier\u0027s limits, greater than 0 and at most 1. See [Rate-Limit Multiplier](/api-reference/trading-rate-limits#rate-limit-multiplier)",
+            "example": 1
+          },
+          "effective_limits": {
+            "description": "Your tier\u0027s limits after the rate-limit multiplier. These are the limits enforced on your signer",
+            "$ref": "#/components/schemas/RateLimitEffectiveLimits"
           }
         },
         "description": "Trading rate limit tier currently applied to the signer"
+      },
+      "RateLimitEffectiveLimits": {
+        "type": "object",
+        "properties": {
+          "order_rate_per_sec": {
+            "type": "integer",
+            "description": "Order bucket refill rate, in tokens per second, after the multiplier",
+            "example": 400
+          },
+          "order_burst": {
+            "type": "integer",
+            "description": "Order bucket burst capacity, in tokens, after the multiplier",
+            "example": 600
+          },
+          "cancel_rate_per_sec": {
+            "type": "integer",
+            "description": "Cancel bucket refill rate, in tokens per second, after the multiplier",
+            "example": 800
+          },
+          "cancel_burst": {
+            "type": "integer",
+            "description": "Cancel bucket burst capacity, in tokens. Not scaled by the multiplier",
+            "example": 1200
+          }
+        },
+        "description": "Your tier\u0027s limits after the rate-limit multiplier. These are the limits enforced on your signer"
       },
       "RateLimitTierDetails": {
         "type": "object",
@@ -33453,13 +33517,17 @@
             "type": [
               "null",
               "integer"
-            ]
+            ],
+            "description": "Deprecated. Legacy maker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; use \u0060feesEnabled\u0060 to check whether the market charges fees and \u0060feeSchedule\u0060 for the rate.",
+            "deprecated": true
           },
           "takerBaseFee": {
             "type": [
               "null",
               "integer"
-            ]
+            ],
+            "description": "Deprecated. Legacy taker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; use \u0060feesEnabled\u0060 to check whether the market charges fees and \u0060feeSchedule\u0060 for the rate.",
+            "deprecated": true
           },
           "customLiveness": {
             "type": [
@@ -33753,7 +33821,8 @@
             "type": [
               "null",
               "boolean"
-            ]
+            ],
+            "description": "Whether the market charges trading fees. Read the rate from \u0060feeSchedule\u0060."
           },
           "feeSchedule": {
             "$ref": "#/components/schemas/FeeSchedule"
@@ -38166,7 +38235,8 @@
           },
           "fee_rate_bps": {
             "type": "string",
-            "description": "Fee rate in basis points"
+            "description": "Deprecated. Empty or \u00600\u0060; it does not show the fee charged. Fees are set at match time from the market\u0027s fee schedule.",
+            "deprecated": true
           },
           "asset_id": {
             "type": "string",

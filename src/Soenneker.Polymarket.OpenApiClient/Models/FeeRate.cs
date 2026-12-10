@@ -23,7 +23,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Base fee in basis points</summary>
+        /// <summary>Deprecated. `1000` when the market charges fees, `0` when it does not. Not a fee rate; read the market&apos;s fee schedule instead.</summary>
+        [Obsolete("")]
         public long? BaseFee { get => _explicitNullValueBaseFee; set { _explicitNullValueBaseFee = value; AdditionalData?.Remove("base_fee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_fee"); else _explicitNullProperties?.Remove("base_fee"); } }
         private long? _explicitNullValueBaseFee = default!;
         /// <summary>
