@@ -12745,167 +12745,6 @@
         ]
       }
     },
-    "/clob/prices-history": {
-      "get": {
-        "tags": [
-          "Markets"
-        ],
-        "summary": "Get prices history",
-        "description": "Retrieve historical price data for a market.",
-        "operationId": "ClobGetPricesHistory",
-        "parameters": [
-          {
-            "name": "endTs",
-            "in": "query",
-            "description": "Filter by items before this unix timestamp.",
-            "schema": {
-              "type": "number",
-              "format": "double"
-            }
-          },
-          {
-            "name": "fidelity",
-            "in": "query",
-            "description": "Accuracy of the data expressed in minutes. Default is 1 minute.",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "interval",
-            "in": "query",
-            "description": "Time interval for data aggregation.",
-            "schema": {
-              "$ref": "#/components/schemas/ClobGetPricesHistoryIntervalParameter"
-            }
-          },
-          {
-            "name": "market",
-            "in": "query",
-            "description": "The market (asset id) to query.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "startTs",
-            "in": "query",
-            "description": "Filter by items after this unix timestamp.",
-            "schema": {
-              "type": "number",
-              "format": "double"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response with price history",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PricesHistoryResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request - Missing or invalid query parameters",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClobErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClobErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "servers": [
-          {
-            "url": "https://clob.polymarket.com",
-            "description": "Production CLOB API"
-          },
-          {
-            "url": "https://clob-staging.polymarket.com",
-            "description": "Staging CLOB API"
-          }
-        ]
-      }
-    },
-    "/clob/batch-prices-history": {
-      "post": {
-        "tags": [
-          "Markets"
-        ],
-        "summary": "Get batch prices history",
-        "description": "Retrieve historical price data for multiple markets in a single request.",
-        "operationId": "ClobGetBatchPricesHistory",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BatchPricesHistoryRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response with price history for each market",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BatchPricesHistoryResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request - Missing or invalid parameters",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClobErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClobErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "servers": [
-          {
-            "url": "https://clob.polymarket.com",
-            "description": "Production CLOB API"
-          },
-          {
-            "url": "https://clob-staging.polymarket.com",
-            "description": "Staging CLOB API"
-          }
-        ]
-      }
-    },
     "/clob/auth/api-key": {
       "post": {
         "tags": [
@@ -30518,72 +30357,6 @@
         },
         "description": "Minimal market information for live activity widgets (e.g., iOS Live Activities, Android widgets)"
       },
-      "MarketPrice": {
-        "type": "object",
-        "properties": {
-          "t": {
-            "type": "integer",
-            "format": "int64",
-            "x-client-original-format": "uint32"
-          },
-          "p": {
-            "type": "number",
-            "format": "float"
-          }
-        }
-      },
-      "PricesHistoryResponse": {
-        "type": "object",
-        "properties": {
-          "history": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MarketPrice"
-            }
-          }
-        }
-      },
-      "BatchPricesHistoryRequest": {
-        "required": [
-          "markets"
-        ],
-        "type": "object",
-        "properties": {
-          "markets": {
-            "maxItems": 20,
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "List of market asset ids to query. Maximum 20."
-          },
-          "start_ts": {
-            "type": "number",
-            "description": "Filter by items after this unix timestamp (seconds).",
-            "format": "double"
-          },
-          "end_ts": {
-            "type": "number",
-            "description": "Filter by items before this unix timestamp (seconds).",
-            "format": "double"
-          },
-          "interval": {
-            "$ref": "#/components/schemas/BatchPricesHistoryRequestInterval"
-          },
-          "fidelity": {
-            "type": "integer",
-            "description": "Accuracy of the data expressed in minutes. Default is 1 minute."
-          }
-        }
-      },
-      "BatchPricesHistoryResponse": {
-        "type": "object",
-        "properties": {
-          "history": {
-            "$ref": "#/components/schemas/BatchPricesHistoryResponseHistoryProperty"
-          }
-        }
-      },
       "ApiKeyResponse": {
         "required": [
           "apiKey",
@@ -39284,16 +39057,6 @@
         "additionalProperties": {},
         "description": "Rewards configuration for a market."
       },
-      "BatchPricesHistoryResponseHistoryProperty": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/MarketPrice"
-          }
-        },
-        "description": "Map of market asset id to array of price data points."
-      },
       "BalanceAllowanceResponseAllowancesProperty": {
         "type": "object",
         "additionalProperties": {
@@ -40146,53 +39909,6 @@
           ]
         }
       },
-      "BatchPricesHistoryRequestInterval": {
-        "enum": [
-          "max",
-          "all",
-          "1m",
-          "1w",
-          "1d",
-          "6h",
-          "1h"
-        ],
-        "type": "string",
-        "description": "Time interval for data aggregation.",
-        "x-ms-enum": {
-          "name": "BatchPricesHistoryRequestInterval",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "max",
-              "name": "Max"
-            },
-            {
-              "value": "all",
-              "name": "All"
-            },
-            {
-              "value": "1m",
-              "name": "Value1M"
-            },
-            {
-              "value": "1w",
-              "name": "Value1W"
-            },
-            {
-              "value": "1d",
-              "name": "Value1D"
-            },
-            {
-              "value": "6h",
-              "name": "Value6H"
-            },
-            {
-              "value": "1h",
-              "name": "Value1H"
-            }
-          ]
-        }
-      },
       "NotificationType": {
         "enum": [
           1,
@@ -40670,52 +40386,6 @@
             {
               "value": "SELL",
               "name": "Sell"
-            }
-          ]
-        }
-      },
-      "ClobGetPricesHistoryIntervalParameter": {
-        "enum": [
-          "max",
-          "all",
-          "1m",
-          "1w",
-          "1d",
-          "6h",
-          "1h"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ClobGetPricesHistoryIntervalParameter",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "max",
-              "name": "Max"
-            },
-            {
-              "value": "all",
-              "name": "All"
-            },
-            {
-              "value": "1m",
-              "name": "Value1M"
-            },
-            {
-              "value": "1w",
-              "name": "Value1W"
-            },
-            {
-              "value": "1d",
-              "name": "Value1D"
-            },
-            {
-              "value": "6h",
-              "name": "Value6H"
-            },
-            {
-              "value": "1h",
-              "name": "Value1H"
             }
           ]
         }
@@ -45657,16 +45327,6 @@
       "example": {
         "0xabcdef1234567890abcdef1234567890abcdef12": "Order not found or already canceled"
       }
-    },
-    "BatchPricesHistoryResponseHistory": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/MarketPrice"
-        }
-      },
-      "description": "Map of market asset id to array of price data points."
     },
     "BalanceAllowanceResponseAllowances": {
       "type": "object",

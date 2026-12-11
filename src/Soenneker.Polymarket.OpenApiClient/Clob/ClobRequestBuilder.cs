@@ -4,7 +4,6 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Polymarket.OpenApiClient.Clob.Auth;
 using Soenneker.Polymarket.OpenApiClient.Clob.BalanceAllowance;
-using Soenneker.Polymarket.OpenApiClient.Clob.BatchPricesHistory;
 using Soenneker.Polymarket.OpenApiClient.Clob.Book;
 using Soenneker.Polymarket.OpenApiClient.Clob.Books;
 using Soenneker.Polymarket.OpenApiClient.Clob.Builder;
@@ -29,7 +28,6 @@ using Soenneker.Polymarket.OpenApiClient.Clob.Orders;
 using Soenneker.Polymarket.OpenApiClient.Clob.OrdersScoring;
 using Soenneker.Polymarket.OpenApiClient.Clob.Price;
 using Soenneker.Polymarket.OpenApiClient.Clob.Prices;
-using Soenneker.Polymarket.OpenApiClient.Clob.PricesHistory;
 using Soenneker.Polymarket.OpenApiClient.Clob.Rebates;
 using Soenneker.Polymarket.OpenApiClient.Clob.Rewards;
 using Soenneker.Polymarket.OpenApiClient.Clob.SamplingMarkets;
@@ -61,11 +59,6 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob
         public global::Soenneker.Polymarket.OpenApiClient.Clob.BalanceAllowance.BalanceAllowanceRequestBuilder BalanceAllowance
         {
             get => new global::Soenneker.Polymarket.OpenApiClient.Clob.BalanceAllowance.BalanceAllowanceRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The batchPricesHistory property</summary>
-        public global::Soenneker.Polymarket.OpenApiClient.Clob.BatchPricesHistory.BatchPricesHistoryRequestBuilder BatchPricesHistory
-        {
-            get => new global::Soenneker.Polymarket.OpenApiClient.Clob.BatchPricesHistory.BatchPricesHistoryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The book property</summary>
         public global::Soenneker.Polymarket.OpenApiClient.Clob.Book.BookRequestBuilder Book
@@ -187,11 +180,6 @@ namespace Soenneker.Polymarket.OpenApiClient.Clob
         public global::Soenneker.Polymarket.OpenApiClient.Clob.Prices.PricesRequestBuilder Prices
         {
             get => new global::Soenneker.Polymarket.OpenApiClient.Clob.Prices.PricesRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The pricesHistory property</summary>
-        public global::Soenneker.Polymarket.OpenApiClient.Clob.PricesHistory.PricesHistoryRequestBuilder PricesHistory
-        {
-            get => new global::Soenneker.Polymarket.OpenApiClient.Clob.PricesHistory.PricesHistoryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The rebates property</summary>
         public global::Soenneker.Polymarket.OpenApiClient.Clob.Rebates.RebatesRequestBuilder Rebates
