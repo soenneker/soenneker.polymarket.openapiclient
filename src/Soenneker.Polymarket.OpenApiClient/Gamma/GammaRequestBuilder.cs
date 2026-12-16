@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Polymarket.OpenApiClient.Gamma.Comments;
 using Soenneker.Polymarket.OpenApiClient.Gamma.Events;
 using Soenneker.Polymarket.OpenApiClient.Gamma.MarketClarifications;
+using Soenneker.Polymarket.OpenApiClient.Gamma.MarketNotifications;
 using Soenneker.Polymarket.OpenApiClient.Gamma.Markets;
 using Soenneker.Polymarket.OpenApiClient.Gamma.Profiles;
 using Soenneker.Polymarket.OpenApiClient.Gamma.PublicProfile;
@@ -43,6 +44,11 @@ namespace Soenneker.Polymarket.OpenApiClient.Gamma
         public global::Soenneker.Polymarket.OpenApiClient.Gamma.MarketClarifications.MarketClarificationsRequestBuilder MarketClarifications
         {
             get => new global::Soenneker.Polymarket.OpenApiClient.Gamma.MarketClarifications.MarketClarificationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The marketNotifications property</summary>
+        public global::Soenneker.Polymarket.OpenApiClient.Gamma.MarketNotifications.MarketNotificationsRequestBuilder MarketNotifications
+        {
+            get => new global::Soenneker.Polymarket.OpenApiClient.Gamma.MarketNotifications.MarketNotificationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The markets property</summary>
         public global::Soenneker.Polymarket.OpenApiClient.Gamma.Markets.MarketsRequestBuilder Markets
