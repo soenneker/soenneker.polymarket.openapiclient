@@ -52,6 +52,8 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             else if (parseNode.GetChildNode("last_event_at") is { } nullNodeLastEventAt && nullNodeLastEventAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastEventAt = null;
             if (parseNode.GetChildNode("mergeable") is null) { _explicitNullValueMergeable = default!; _explicitNullProperties?.Remove("mergeable"); }
             else if (parseNode.GetChildNode("mergeable") is { } nullNodeMergeable && nullNodeMergeable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mergeable = null;
+            if (parseNode.GetChildNode("metadata") is null) { _explicitNullValueMetadata = default!; _explicitNullProperties?.Remove("metadata"); }
+            else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("negative_risk") is null) { _explicitNullValueNegativeRisk = default!; _explicitNullProperties?.Remove("negative_risk"); }
@@ -198,6 +200,16 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         /// <summary>Whether the wallet also holds the opposite outcome, so the pair canmerge back into collateral.</summary>
         public bool? Mergeable { get => _explicitNullValueMergeable; set { _explicitNullValueMergeable = value; AdditionalData?.Remove("mergeable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mergeable"); else _explicitNullProperties?.Remove("mergeable"); } }
         private bool? _explicitNullValueMergeable = default!;
+        /// <summary>The module that issued the token and, on a directional market, whichinstrument of its ladder the market is.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata? Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata? _explicitNullValueMetadata = default!;
+#nullable restore
+#else
+        public global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata _explicitNullValueMetadata = default!;
+#endif
         /// <summary>Profile display name of the wallet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -354,7 +366,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(38)
+            return new Dictionary<string, Action<IParseNode>>(39)
             {
                 { "archived", n => { Archived = n.GetBoolValue(); } },
                 { "avg_price", n => { AvgPrice = n.GetDoubleValue(); } },
@@ -373,6 +385,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
                 { "icon", n => { Icon = n.GetStringValue(); } },
                 { "last_event_at", n => { LastEventAt = n.GetLongValue(); } },
                 { "mergeable", n => { Mergeable = n.GetBoolValue(); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata>(global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "negative_risk", n => { NegativeRisk = n.GetBoolValue(); } },
                 { "opposite_outcome", n => { OppositeOutcome = n.GetStringValue(); } },
@@ -420,6 +433,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             writer.WriteStringValue("icon", Icon);
             writer.WriteLongValue("last_event_at", LastEventAt);
             writer.WriteBoolValue("mergeable", Mergeable);
+            writer.WriteObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.PositionMetadata>("metadata", Metadata);
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("negative_risk", NegativeRisk);
             writer.WriteStringValue("opposite_outcome", OppositeOutcome);

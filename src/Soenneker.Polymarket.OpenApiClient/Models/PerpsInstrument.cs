@@ -9,7 +9,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Instrument : IAdditionalDataHolder, IParsable
+    public partial class PerpsInstrument : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -75,16 +75,9 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string BaseAsset { get => _explicitNullValueBaseAsset; set { _explicitNullValueBaseAsset = value; AdditionalData?.Remove("base_asset"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_asset"); else _explicitNullProperties?.Remove("base_asset"); } }
         private string _explicitNullValueBaseAsset = default!;
 #endif
-        /// <summary>The category property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Polymarket.OpenApiClient.Models.Category2? Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
-        private global::Soenneker.Polymarket.OpenApiClient.Models.Category2? _explicitNullValueCategory = default!;
-#nullable restore
-#else
-        public global::Soenneker.Polymarket.OpenApiClient.Models.Category2 Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
-        private global::Soenneker.Polymarket.OpenApiClient.Models.Category2 _explicitNullValueCategory = default!;
-#endif
+        /// <summary>Instrument category</summary>
+        public global::Soenneker.Polymarket.OpenApiClient.Models.Category? Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
+        private global::Soenneker.Polymarket.OpenApiClient.Models.Category? _explicitNullValueCategory = default!;
         /// <summary>Whether user orders must be reduce-only. Pricing, funding, and risk management continue until settlement.</summary>
         public bool? CloseOnly { get => _explicitNullValueCloseOnly; set { _explicitNullValueCloseOnly = value; AdditionalData?.Remove("close_only"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("close_only"); else _explicitNullProperties?.Remove("close_only"); } }
         private bool? _explicitNullValueCloseOnly = default!;
@@ -223,21 +216,21 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public long? UiLiveTime { get => _explicitNullValueUiLiveTime; set { _explicitNullValueUiLiveTime = value; AdditionalData?.Remove("ui_live_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ui_live_time"); else _explicitNullProperties?.Remove("ui_live_time"); } }
         private long? _explicitNullValueUiLiveTime = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Polymarket.OpenApiClient.Models.Instrument"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument"/> and sets the default values.
         /// </summary>
-        public Instrument()
+        public PerpsInstrument()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Polymarket.OpenApiClient.Models.Instrument"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Polymarket.OpenApiClient.Models.Instrument CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Polymarket.OpenApiClient.Models.Instrument(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -248,7 +241,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "base_asset", n => { BaseAsset = n.GetStringValue(); } },
-                { "category", n => { Category = n.GetObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.Category2>(global::Soenneker.Polymarket.OpenApiClient.Models.Category2.CreateFromDiscriminatorValue); } },
+                { "category", n => { var parsed = n.GetEnumValue<global::Soenneker.Polymarket.OpenApiClient.Models.Category>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCategory = default; _explicitNullProperties?.Remove("category"); AdditionalData["category"] = unknown; } else { Category = parsed; AdditionalData.Remove("category"); } } },
                 { "close_only", n => { CloseOnly = n.GetBoolValue(); } },
                 { "display_symbol", n => { DisplaySymbol = n.GetStringValue(); } },
                 { "funding_interval", n => { FundingInterval = n.GetStringValue(); } },
@@ -279,7 +272,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("base_asset", BaseAsset);
-            writer.WriteObjectValue<global::Soenneker.Polymarket.OpenApiClient.Models.Category2>("category", Category);
+            writer.WriteEnumValue<global::Soenneker.Polymarket.OpenApiClient.Models.Category>("category", Category);
             writer.WriteBoolValue("close_only", CloseOnly);
             writer.WriteStringValue("display_symbol", DisplaySymbol);
             writer.WriteStringValue("funding_interval", FundingInterval);

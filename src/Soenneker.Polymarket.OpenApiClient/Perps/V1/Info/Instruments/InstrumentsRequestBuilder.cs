@@ -36,7 +36,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments
         /// <summary>
         /// Get enabled instruments. When instrument_id is supplied, a permanently settled instrument is also returned, including its final settlement record. Other disabled instruments remain excluded. The presence of settlement means the instrument is delisted and cannot trade.
         /// </summary>
-        /// <returns>A List&lt;global::Soenneker.Polymarket.OpenApiClient.Models.Instrument&gt;</returns>
+        /// <returns>A List&lt;global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Polymarket.OpenApiClient.Models.Error400">When receiving a 400 status code</exception>
@@ -44,11 +44,11 @@ namespace Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments
         /// <exception cref="global::Soenneker.Polymarket.OpenApiClient.Models.Error500">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Soenneker.Polymarket.OpenApiClient.Models.Instrument>?> GetAsync(Action<RequestConfiguration<global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments.InstrumentsRequestBuilder.InstrumentsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument>?> GetAsync(Action<RequestConfiguration<global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments.InstrumentsRequestBuilder.InstrumentsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Soenneker.Polymarket.OpenApiClient.Models.Instrument>> GetAsync(Action<RequestConfiguration<global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments.InstrumentsRequestBuilder.InstrumentsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument>> GetAsync(Action<RequestConfiguration<global::Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments.InstrumentsRequestBuilder.InstrumentsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -60,7 +60,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Perps.V1.Info.Instruments
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.Polymarket.OpenApiClient.Models.Instrument>(requestInfo, global::Soenneker.Polymarket.OpenApiClient.Models.Instrument.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument>(requestInfo, global::Soenneker.Polymarket.OpenApiClient.Models.PerpsInstrument.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

@@ -8175,8 +8175,8 @@
                 "description": "Whole seconds to wait before retrying. Present only on token-bucket\nrate-limit rejections (\u0060ip_rate_limited\u0060 and \u0060action_rate_limited\u0060); a\nconservative estimate of when enough capacity will have refilled to\nadmit the request. Absent on \u0060open_orders_limit\u0060, which is a capacity\nlimit, not a rate limit \u2014 waiting does not free order slots; cancel\nresting orders or wait for fills instead.\n",
                 "schema": {
                   "type": "integer",
-                  "example": 2,
-                  "x-js-safe-integer": true
+                  "x-js-safe-integer": true,
+                  "example": 2
                 }
               }
             },
@@ -8205,8 +8205,8 @@
                 "description": "Whole seconds to wait before retrying. Present on pre-dispatch\nin-flight-cap sheds \u2014 a transient overload signal, so the hint is\nshort and constant.\n",
                 "schema": {
                   "type": "integer",
-                  "example": 1,
-                  "x-js-safe-integer": true
+                  "x-js-safe-integer": true,
+                  "example": 1
                 }
               }
             },
@@ -8865,8 +8865,8 @@
                 "description": "Whole seconds to wait before retrying. Present only on token-bucket\nrate-limit rejections (\u0060ip_rate_limited\u0060 and \u0060action_rate_limited\u0060); a\nconservative estimate of when enough capacity will have refilled to\nadmit the request. Absent on \u0060open_orders_limit\u0060, which is a capacity\nlimit, not a rate limit \u2014 waiting does not free order slots; cancel\nresting orders or wait for fills instead.\n",
                 "schema": {
                   "type": "integer",
-                  "example": 2,
-                  "x-js-safe-integer": true
+                  "x-js-safe-integer": true,
+                  "example": 2
                 }
               }
             },
@@ -8895,8 +8895,8 @@
                 "description": "Whole seconds to wait before retrying. Present on pre-dispatch\nin-flight-cap sheds \u2014 a transient overload signal, so the hint is\nshort and constant.\n",
                 "schema": {
                   "type": "integer",
-                  "example": 1,
-                  "x-js-safe-integer": true
+                  "x-js-safe-integer": true,
+                  "example": 1
                 }
               }
             },
@@ -22262,6 +22262,7 @@
           "redeemable",
           "mergeable",
           "negative_risk",
+          "metadata",
           "archived",
           "title",
           "slug",
@@ -22358,6 +22359,9 @@
           "mergeable": {
             "type": "boolean",
             "description": "Whether the wallet also holds the opposite outcome, so the pair can\nmerge back into collateral."
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/PositionMetadata"
           },
           "name": {
             "type": "string",
@@ -23253,7 +23257,7 @@
         "format": "int64",
         "example": 1786032000000
       },
-      "Instrument": {
+      "PerpsInstrument": {
         "required": [
           "instrument_id",
           "instrument_type",
@@ -23286,7 +23290,7 @@
             "$ref": "#/components/schemas/InstrumentType"
           },
           "category": {
-            "$ref": "#/components/schemas/Category2"
+            "$ref": "#/components/schemas/Category"
           },
           "isolated_only": {
             "type": "boolean",
@@ -28032,8 +28036,8 @@
             "type": "integer",
             "description": "Time of the account\u0027s first counted fill in this competition, in Unix milliseconds; absent when unavailable or the account has no counted fills. Ranked ties use the configured tie-breaks, normally boosted volume then first fill order. Fill order can distinguish fills within the same millisecond.",
             "format": "int64",
-            "example": 1793001234567,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1793001234567
           },
           "min_volume": {
             "type": "string"
@@ -28248,8 +28252,8 @@
             "type": "integer",
             "description": "Time of the account\u0027s first counted fill in this competition, in Unix milliseconds; absent when unavailable or the account has no counted fills. Ranked ties use the configured tie-breaks, normally boosted volume then first fill order. Fill order can distinguish fills within the same millisecond.",
             "format": "int64",
-            "example": 1793001234567,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1793001234567
           },
           "qualified": {
             "type": "boolean",
@@ -29102,8 +29106,8 @@
             "type": "integer",
             "description": "Start of the 30-second window (or the bucket) this row belongs to, in Unix milliseconds",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           },
           "bids": {
             "type": "array",
@@ -29221,14 +29225,14 @@
             "type": "integer",
             "description": "Start of the 30-second window (or the bucket) this row belongs to, in Unix milliseconds",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           },
           "samples": {
             "type": "integer",
             "description": "Number of 30-second snapshots in the bucket",
-            "example": 10,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 10
           },
           "mid": {
             "$ref": "#/components/schemas/BookMid"
@@ -29741,10 +29745,10 @@
               "type": "string"
             },
             "description": "Deprecated and may be omitted. Use size_matched for cumulative filled quantity, or GET /data/trades and match taker_order_id or maker_orders[].order_id to the order ID for individual fills. Absence or an empty array does not mean the order has no fills.",
+            "deprecated": true,
             "example": [
               "trade-123"
-            ],
-            "deprecated": true
+            ]
           },
           "created_at": {
             "type": "integer",
@@ -29831,8 +29835,8 @@
             "type": "integer",
             "description": "Deprecated. \u00601000\u0060 when the market charges fees, \u00600\u0060 when it does not. Not a fee rate; read the market\u0027s fee schedule instead.",
             "format": "int64",
-            "example": 1000,
-            "deprecated": true
+            "deprecated": true,
+            "example": 1000
           }
         }
       },
@@ -30076,15 +30080,15 @@
             "type": "integer",
             "description": "Deprecated. Legacy maker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; use \u0060fd\u0060, which is present only when the market charges fees.",
             "format": "int64",
-            "example": 1000,
-            "deprecated": true
+            "deprecated": true,
+            "example": 1000
           },
           "tbf": {
             "type": "integer",
             "description": "Deprecated. Legacy taker base fee, \u00601000\u0060 when the market charges fees. Not a fee rate; use \u0060fd\u0060, which is present only when the market charges fees.",
             "format": "int64",
-            "example": 1000,
-            "deprecated": true
+            "deprecated": true,
+            "example": 1000
           },
           "rfqe": {
             "type": "boolean",
@@ -31251,8 +31255,8 @@
           "fee_rate_bps": {
             "type": "string",
             "description": "Deprecated. Always \u00600\u0060; it does not show the fee charged. Fees are set at match time from the market\u0027s fee schedule.",
-            "example": "0",
-            "deprecated": true
+            "deprecated": true,
+            "example": "0"
           },
           "price": {
             "type": "string",
@@ -36675,6 +36679,33 @@
           ]
         }
       },
+      "InstrumentKindComposed": {
+        "enum": [
+          "bucket",
+          "void",
+          "threshold"
+        ],
+        "type": "string",
+        "description": "Which instrument of a directional ladder a market is.",
+        "x-ms-enum": {
+          "name": "InstrumentKindComposed",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "void",
+              "name": "VoidValue"
+            },
+            {
+              "value": "threshold",
+              "name": "Threshold"
+            }
+          ]
+        }
+      },
       "LeaderboardPagePagination": {
         "required": [
           "limit",
@@ -36708,6 +36739,103 @@
           }
         },
         "description": "Paging envelope: follow \u0060next_cursor\u0060 until \u0060null\u0060."
+      },
+      "MarketMetadataInstrument": {
+        "required": [
+          "kind",
+          "index",
+          "bucket_count"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "bucket_count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The ladder\u0027s bucket capacity, fixed when its event is created.",
+            "format": "int32"
+          },
+          "index": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The slot in the ladder: the bucket in \u0060[0, bucket_count)\u0060;\n\u0060bucket_count\u0060 for Void; for a threshold, the line in\n\u0060[1, bucket_count)\u0060 between buckets \u0060index - 1\u0060 and \u0060index\u0060.",
+            "format": "int32"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/InstrumentKindComposed"
+          }
+        },
+        "description": "Which instrument of its ladder the market is; present only when\n\u0060module\u0060 is \u0060directional\u0060. A \u0060bucket\u0060 or \u0060void\u0060 market is not traded\non the book, so a client links its positions to the event instead.",
+        "x-client-original-nullable-union": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/MarketMetadataInstrumentOneOf2"
+            }
+          ]
+        }
+      },
+      "MarketMetadataModule": {
+        "enum": [
+          "v1_ctf",
+          "binary",
+          "neg_risk",
+          "combo",
+          "directional"
+        ],
+        "type": "string",
+        "description": "The contract family that issued a token. \u0060v1_ctf\u0060 is the ConditionalTokens\nmarket (module 0); every other value is a polymarket-v2 module.",
+        "x-ms-enum": {
+          "name": "MarketMetadataModule",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "v1_ctf",
+              "name": "V1Ctf"
+            },
+            {
+              "value": "binary",
+              "name": "Binary"
+            },
+            {
+              "value": "neg_risk",
+              "name": "NegRisk"
+            },
+            {
+              "value": "combo",
+              "name": "Combo"
+            },
+            {
+              "value": "directional",
+              "name": "Directional"
+            }
+          ]
+        }
+      },
+      "PositionMetadata": {
+        "required": [
+          "module",
+          "module_id"
+        ],
+        "type": "object",
+        "properties": {
+          "instrument": {
+            "$ref": "#/components/schemas/MarketMetadataInstrument"
+          },
+          "module": {
+            "$ref": "#/components/schemas/MarketMetadataModule"
+          },
+          "module_id": {
+            "type": "integer",
+            "description": "The numeric id of \u0060module\u0060: 0 \u0060v1_ctf\u0060, 1 \u0060binary\u0060, 2 \u0060neg_risk\u0060,\n3 \u0060combo\u0060, 4 \u0060directional\u0060.",
+            "format": "int32"
+          }
+        },
+        "description": "The module that issued the token and, on a directional market, which\ninstrument of its ladder the market is."
       },
       "PositionsPagePagination": {
         "required": [
@@ -38107,15 +38235,15 @@
             "type": "integer",
             "description": "Gateway arrival timestamp captured at handler entry, in Unix milliseconds.",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           },
           "ts": {
             "type": "integer",
             "description": "Server rejection timestamp in Unix milliseconds.",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           },
           "ref": {
             "type": "string",
@@ -38234,15 +38362,15 @@
           "salt": {
             "type": "integer",
             "description": "Salt",
-            "example": 1234567890,
-            "x-js-safe-integer": false
+            "x-js-safe-integer": false,
+            "example": 1234567890
           },
           "ts": {
             "type": "integer",
             "description": "Request timestamp. Unix milliseconds for most operations; Unix seconds for withdrawals (must match the on-chain EIP-712 struct verified against block.timestamp).",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           }
         }
       },
@@ -38307,15 +38435,15 @@
             "type": "integer",
             "description": "Gateway arrival timestamp captured at handler entry, in Unix milliseconds.",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           },
           "ts": {
             "type": "integer",
             "description": "Server rejection timestamp in Unix milliseconds.",
             "format": "int64",
-            "example": 1767225600000,
-            "x-js-safe-integer": true
+            "x-js-safe-integer": true,
+            "example": 1767225600000
           },
           "ref": {
             "type": "string",
@@ -38539,7 +38667,7 @@
       "PerpsGetInstruments200ResponseSchema": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/Instrument"
+          "$ref": "#/components/schemas/PerpsInstrument"
         }
       },
       "PerpsGetTickers200ResponseSchema": {
@@ -42320,6 +42448,59 @@
         ]
       }
     },
+    "Instrument": {
+      "required": [
+        "kind",
+        "index",
+        "bucket_count"
+      ],
+      "type": "object",
+      "properties": {
+        "bucket_count": {
+          "minimum": 0,
+          "type": "integer",
+          "description": "The ladder\u0027s bucket capacity, fixed when its event is created.",
+          "format": "int32"
+        },
+        "index": {
+          "minimum": 0,
+          "type": "integer",
+          "description": "The slot in the ladder: the bucket in \u0060[0, bucket_count)\u0060;\n\u0060bucket_count\u0060 for Void; for a threshold, the line in\n\u0060[1, bucket_count)\u0060 between buckets \u0060index - 1\u0060 and \u0060index\u0060.",
+          "format": "int32"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/InstrumentKindComposed"
+        }
+      },
+      "description": "One instrument of a directional ladder."
+    },
+    "InstrumentKind": {
+      "enum": [
+        "bucket",
+        "void",
+        "threshold"
+      ],
+      "type": "string",
+      "description": "Which instrument of a directional ladder a market is.",
+      "x-ms-enum": {
+        "name": "InstrumentKind",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "void",
+            "name": "VoidValue"
+          },
+          {
+            "value": "threshold",
+            "name": "Threshold"
+          }
+        ]
+      }
+    },
     "LeaderboardUserEntry": {
       "required": [
         "user_id",
@@ -42404,6 +42585,27 @@
         }
       },
       "description": "\u0060/v2/live-volume\u0060: one entry per market in the requested event(s), ordered\nby \u0060taker_volume\u0060 descending, plus \u0060taker_volume_total\u0060; their sum. Events\nthat resolve to no markets serve \u0060{ taker_volume_total: 0.0, conditions: [] }\u0060."
+    },
+    "MarketMetadata": {
+      "required": [
+        "module",
+        "module_id"
+      ],
+      "type": "object",
+      "properties": {
+        "instrument": {
+          "$ref": "#/components/schemas/MarketMetadataInstrument"
+        },
+        "module": {
+          "$ref": "#/components/schemas/MarketMetadataModule"
+        },
+        "module_id": {
+          "type": "integer",
+          "description": "The numeric id of \u0060module\u0060: 0 \u0060v1_ctf\u0060, 1 \u0060binary\u0060, 2 \u0060neg_risk\u0060,\n3 \u0060combo\u0060, 4 \u0060directional\u0060.",
+          "format": "int32"
+        }
+      },
+      "description": "Typed facts about the market a row is on."
     },
     "OpenInterest": {
       "required": [
@@ -44582,8 +44784,8 @@
       "type": "integer",
       "description": "Time of the account\u0027s first counted fill in this competition, in Unix milliseconds; absent when unavailable or the account has no counted fills. Ranked ties use the configured tie-breaks, normally boosted volume then first fill order. Fill order can distinguish fills within the same millisecond.",
       "format": "int64",
-      "example": 1793001234567,
-      "x-js-safe-integer": true
+      "x-js-safe-integer": true,
+      "example": 1793001234567
     },
     "BookHistoryDepth": {
       "maximum": 100,
@@ -44602,8 +44804,8 @@
       "type": "integer",
       "description": "Start of the 30-second window (or the bucket) this row belongs to, in Unix milliseconds",
       "format": "int64",
-      "example": 1767225600000,
-      "x-js-safe-integer": true
+      "x-js-safe-integer": true,
+      "example": 1767225600000
     },
     "UnsupportedCursor": {
       "type": "string",
@@ -44612,8 +44814,8 @@
     "BookSamples": {
       "type": "integer",
       "description": "Number of 30-second snapshots in the bucket",
-      "example": 10,
-      "x-js-safe-integer": true
+      "x-js-safe-integer": true,
+      "example": 10
     },
     "ClobRewards": {
       "type": "object",
@@ -45353,7 +45555,7 @@
     "PerpsGetInstruments200Response": {
       "type": "array",
       "items": {
-        "$ref": "#/components/schemas/Instrument"
+        "$ref": "#/components/schemas/PerpsInstrument"
       }
     },
     "PerpsGetTickers200Response": {
@@ -46070,6 +46272,32 @@
         }
       },
       "description": "The single furthest-behind live stream. A stall confined to one stream\nwhile every sibling sits at head is invisible in any aggregate figure."
+    },
+    "MarketMetadataInstrumentOneOf2": {
+      "required": [
+        "kind",
+        "index",
+        "bucket_count"
+      ],
+      "type": "object",
+      "properties": {
+        "bucket_count": {
+          "minimum": 0,
+          "type": "integer",
+          "description": "The ladder\u0027s bucket capacity, fixed when its event is created.",
+          "format": "int32"
+        },
+        "index": {
+          "minimum": 0,
+          "type": "integer",
+          "description": "The slot in the ladder: the bucket in \u0060[0, bucket_count)\u0060;\n\u0060bucket_count\u0060 for Void; for a threshold, the line in\n\u0060[1, bucket_count)\u0060 between buckets \u0060index - 1\u0060 and \u0060index\u0060.",
+          "format": "int32"
+        },
+        "kind": {
+          "$ref": "#/components/schemas/InstrumentKindComposed"
+        }
+      },
+      "description": "Which instrument of its ladder the market is; present only when\n\u0060module\u0060 is \u0060directional\u0060. A \u0060bucket\u0060 or \u0060void\u0060 market is not traded\non the book, so a client links its positions to the event instead."
     },
     "PositionsSnapshotPageSummaryOneOf2": {
       "required": [
