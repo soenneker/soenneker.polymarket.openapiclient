@@ -171,7 +171,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string SizeMatched { get => _explicitNullValueSizeMatched; set { _explicitNullValueSizeMatched = value; AdditionalData?.Remove("size_matched"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("size_matched"); else _explicitNullProperties?.Remove("size_matched"); } }
         private string _explicitNullValueSizeMatched = default!;
 #endif
-        /// <summary>Order status. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves; it does not undo settled fills.</summary>
+        /// <summary>MATCHED includes incoming orders that traded before their remainder was canceled.INVALID indicates that the exchange removed the order, for example when the book was cleared.CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves. Earlier fills stand.</summary>
         public global::Soenneker.Polymarket.OpenApiClient.Models.OpenOrderStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Polymarket.OpenApiClient.Models.OpenOrderStatus? _explicitNullValueStatus = default!;
         /// <summary>

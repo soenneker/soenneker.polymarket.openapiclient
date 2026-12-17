@@ -8818,9 +8818,6 @@
                       "status": "matched",
                       "makingAmount": "100000000",
                       "takingAmount": "200000000",
-                      "transactionsHashes": [
-                        "0x1234567890abcdef1234567890abcdef12345678"
-                      ],
                       "tradeIDs": [
                         "trade-123"
                       ],
@@ -9854,7 +9851,7 @@
           "Trade"
         ],
         "summary": "Get user orders",
-        "description": "Retrieves live orders for the authenticated user. Returns paginated results.\nWhen filtering by asset_id, also include the market condition ID in market.\nFrom December 14, 2026, asset-only requests return HTTP 400 (asset_id requires market).\nUnfiltered and market-only queries remain supported.\nFiltering by id returns that order regardless of status, including canceled or fully matched orders.\nBuilder-authenticated clients can also use this endpoint to retrieve orders attributed to their builder account.\n",
+        "description": "Retrieves live orders for the authenticated user. Pass the returned next_cursor\nwith the same filters until it equals \"LTE=\", even when a page is short.\nWhen filtering by asset_id, also include the market condition ID in market.\nFrom December 14, 2026, asset-only requests return HTTP 400 (asset_id requires market).\nUnfiltered and market-only queries remain supported.\nFiltering by id returns that order regardless of status, including canceled or fully matched orders.\nBuilder-authenticated clients can also use this endpoint to retrieve orders attributed to their builder account.\n",
         "operationId": "clob_getOrders",
         "parameters": [
           {
@@ -9887,7 +9884,7 @@
           {
             "name": "next_cursor",
             "in": "query",
-            "description": "Cursor for pagination (base64 encoded offset)",
+            "description": "Cursor returned in the previous response. Omit on the first request.",
             "schema": {
               "type": "string"
             },
@@ -31709,7 +31706,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of transaction hashes (present when status is 'matched')",
+            "description": "Settlement transaction hashes when available. POST /order omits this field because settlement follows matching.",
             "example": [
               "0x1234567890abcdef1234567890abcdef12345678"
             ]
@@ -31719,7 +31716,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Array of trade IDs (present when status is 'matched')"
+            "description": "Settlement group IDs for matched trades. Several maker fills can share one ID."
           },
           "errorMsg": {
             "type": "string",
@@ -31993,7 +31990,7 @@
               "MATCHED"
             ],
             "type": "string",
-            "description": "Order status. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves; it does not undo settled fills."
+            "description": "MATCHED includes incoming orders that traded before their remainder was canceled.\nINVALID indicates that the exchange removed the order, for example when the book was cleared.\nCANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves. Earlier fills stand.\n"
           },
           "owner": {
             "type": "string",
@@ -32094,7 +32091,7 @@
           },
           "next_cursor": {
             "type": "string",
-            "description": "Cursor for pagination (base64 encoded offset). Empty if no more results.",
+            "description": "Cursor for the next page. The final page returns \"LTE=\".",
             "example": "MTAw"
           },
           "count": {
@@ -32253,14 +32250,14 @@
             "items": {
               "$ref": "#/components/schemas/OrderSummary"
             },
-            "description": "List of bid orders (sorted by price descending)"
+            "description": "List of bid orders sorted from lowest to highest price"
           },
           "asks": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderSummary"
             },
-            "description": "List of ask orders (sorted by price ascending)"
+            "description": "List of ask orders sorted from highest to lowest price"
           },
           "min_order_size": {
             "type": "string",
@@ -32830,7 +32827,7 @@
           "payload": {
             "type": "object",
             "additionalProperties": { },
-            "description": "Notification-specific data. For type 11 (taker tier upgraded),\nprevious_tier, tier, and rebate_bps are integers, and snapshot_date\nis the UTC snapshot day as a YYYY-MM-DD string.\n"
+            "description": "Notification-specific data. For a fill (type 2), transaction_hash is empty.\nDeduplicate fill notifications by the pair (trade_id, order_id).\nFor type 11 (taker tier upgraded),\nprevious_tier, tier, and rebate_bps are integers, and snapshot_date\nis the UTC snapshot day as a YYYY-MM-DD string.\n"
           },
           "timestamp": {
             "type": "integer",

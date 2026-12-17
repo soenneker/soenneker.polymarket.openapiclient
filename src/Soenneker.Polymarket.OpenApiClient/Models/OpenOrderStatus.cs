@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Polymarket.OpenApiClient.Models
 {
-    /// <summary>Order status. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves; it does not undo settled fills.</summary>
+    /// <summary>MATCHED includes incoming orders that traded before their remainder was canceled.INVALID indicates that the exchange removed the order, for example when the book was cleared.CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves. Earlier fills stand.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum OpenOrderStatus
     {

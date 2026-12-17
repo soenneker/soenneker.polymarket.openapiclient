@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "9524DAF0DCE167B75FD46100924DF4AD0FB47BE25AC5D4A85AB3D7B597B2EB8037B8A7CCF37D435E834BE6A7B1BBAAAAF4250D8DEA2EE028820556FF0818A722",
+  "descriptionHash": "B58E42563FA4CA07039872CE0F1CFFCB0163FB20D5A3157FE204A5E5357C098BFE7F28CAA6AC56C861BE0855C0BD1632B2001E176B79DA376E0C3FA61D49C212",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "PolymarketOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Polymarket.OpenApiClient",

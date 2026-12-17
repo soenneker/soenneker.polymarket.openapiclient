@@ -41,7 +41,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>List of ask orders (sorted by price ascending)</summary>
+        /// <summary>List of ask orders sorted from highest to lowest price</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Polymarket.OpenApiClient.Models.OrderSummary>? Asks { get => _explicitNullValueAsks; set { _explicitNullValueAsks = value; AdditionalData?.Remove("asks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asks"); else _explicitNullProperties?.Remove("asks"); } }
@@ -61,7 +61,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string AssetId { get => _explicitNullValueAssetId; set { _explicitNullValueAssetId = value; AdditionalData?.Remove("asset_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("asset_id"); else _explicitNullProperties?.Remove("asset_id"); } }
         private string _explicitNullValueAssetId = default!;
 #endif
-        /// <summary>List of bid orders (sorted by price descending)</summary>
+        /// <summary>List of bid orders sorted from lowest to highest price</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Polymarket.OpenApiClient.Models.OrderSummary>? Bids { get => _explicitNullValueBids; set { _explicitNullValueBids = value; AdditionalData?.Remove("bids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bids"); else _explicitNullProperties?.Remove("bids"); } }

@@ -83,7 +83,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string TakingAmount { get => _explicitNullValueTakingAmount; set { _explicitNullValueTakingAmount = value; AdditionalData?.Remove("takingAmount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("takingAmount"); else _explicitNullProperties?.Remove("takingAmount"); } }
         private string _explicitNullValueTakingAmount = default!;
 #endif
-        /// <summary>Array of trade IDs (present when status is &apos;matched&apos;)</summary>
+        /// <summary>Settlement group IDs for matched trades. Several maker fills can share one ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TradeIDs { get => _explicitNullValueTradeIDs; set { _explicitNullValueTradeIDs = value; AdditionalData?.Remove("tradeIDs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tradeIDs"); else _explicitNullProperties?.Remove("tradeIDs"); } }
@@ -93,7 +93,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public List<string> TradeIDs { get => _explicitNullValueTradeIDs; set { _explicitNullValueTradeIDs = value; AdditionalData?.Remove("tradeIDs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tradeIDs"); else _explicitNullProperties?.Remove("tradeIDs"); } }
         private List<string> _explicitNullValueTradeIDs = default!;
 #endif
-        /// <summary>Array of transaction hashes (present when status is &apos;matched&apos;)</summary>
+        /// <summary>Settlement transaction hashes when available. POST /order omits this field because settlement follows matching.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TransactionsHashes { get => _explicitNullValueTransactionsHashes; set { _explicitNullValueTransactionsHashes = value; AdditionalData?.Remove("transactionsHashes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transactionsHashes"); else _explicitNullProperties?.Remove("transactionsHashes"); } }

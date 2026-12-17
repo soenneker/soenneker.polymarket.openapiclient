@@ -45,7 +45,7 @@ namespace Soenneker.Polymarket.OpenApiClient.Models
         public string Owner { get => _explicitNullValueOwner; set { _explicitNullValueOwner = value; AdditionalData?.Remove("owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owner"); else _explicitNullProperties?.Remove("owner"); } }
         private string _explicitNullValueOwner = default!;
 #endif
-        /// <summary>Notification-specific data. For type 11 (taker tier upgraded),previous_tier, tier, and rebate_bps are integers, and snapshot_dateis the UTC snapshot day as a YYYY-MM-DD string.</summary>
+        /// <summary>Notification-specific data. For a fill (type 2), transaction_hash is empty.Deduplicate fill notifications by the pair (trade_id, order_id).For type 11 (taker tier upgraded),previous_tier, tier, and rebate_bps are integers, and snapshot_dateis the UTC snapshot day as a YYYY-MM-DD string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Polymarket.OpenApiClient.Models.NotificationPayloadProperty? Payload { get => _explicitNullValuePayload; set { _explicitNullValuePayload = value; AdditionalData?.Remove("payload"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payload"); else _explicitNullProperties?.Remove("payload"); } }
